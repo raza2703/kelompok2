@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-5xl">
+    <h2 class="text-2xl font-bold text-slate-900 mb-6">Kasus 2: Konversi Trafik Termuat (Y) ke Trafik Ditawarkan (A)</h2>
+    
+    <div class="space-y-6">
+        <!-- Case 1 -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-800 text-base mb-3">Kasus A: Trafik Acak & Berkas Sempurna</h3>
+            <form method="POST" class="grid grid-cols-4 gap-4 items-end">
+                <input type="hidden" name="case" value="1">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500">Y (Trafik Termuat)</label>
+                    <input type="number" step="0.1" name="Y1" value="11.3" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500">N (Saluran)</label>
+                    <input type="number" name="N1" value="20" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                </div>
+                <button type="submit" class="bg-indigo-600 text-white font-medium py-2 rounded-lg text-sm hover:bg-indigo-700 transition">Kalkulasi Kasus A</button>
+                <div class="text-sm font-mono text-slate-700">
+                    {% if res1 %}
+                    <p class="text-xs text-slate-400">Hasil Solusi:</p>
+                    <p class="font-bold text-indigo-600">A (Tanpa R.) = {{ "%.4f"|format(res1.A_no_retries) }} E</p>
+                    <p class="font-bold text-emerald-600">A (Dengan R.) = {{ "%.1f"|format(res1.A_retries) }} E</p>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+
+        <!-- Case 2 -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-800 text-base mb-3">Kasus B: Trafik Acak & Berkas Tidak Sempurna (Grading)</h3>
+            <form method="POST" class="grid grid-cols-5 gap-4 items-end">
+                <input type="hidden" name="case" value="2">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500">Y (Trafik Termuat)</label>
+                    <input type="number" step="0.1" name="Y2" value="12.7" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500">N (Total Saluran)</label>
+                    <input type="number" name="N2" value="25" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500">k (Daya Sambung)</label>
+                    <input type="number" name="k2" value="5" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                </div>
+                <button type="submit" class="bg-indigo-600 text-white font-medium py-2 rounded-lg text-sm hover:bg-indigo-700 transition">Kalkulasi Kasus B</button>
+                <div class="text-sm font-mono text-slate-700">
+                    {% if res2 %}
+                    <p class="text-xs text-slate-400">Hasil Solusi:</p>
+                    <p class="font-bold text-indigo-600">A = {{ "%.4f"|format(res2.A) }} E</p>
+                    <p class="text-xs text-slate-500">B_grad = {{ "%.4f"|format(res2.B * 100) }}%</p>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+
+        <!-- Case 3 -->
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-bold text-slate-800 text-base mb-3">Kasus C: Trafik Tidak Acak & Berkas Sempurna (Smooth Traffic)</h3>
+            <form method="POST" class="grid grid-cols-5 gap-4 items-end">
+                <input type="hidden" name="case" value="3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500">N (Saluran)</label>
+                    <input type="number" name="N3" value="10" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500">Y_mean (Rata-rata)</label>
+                    <input type="number" step="0.01" name="Y3" value="7.62" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500">Vd (Variansi)</label>
+                    <input type="number" step="0.1" name="V3" value="4.7" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                </div>
+                <button type="submit" class="bg-indigo-600 text-white font-medium py-2 rounded-lg text-sm hover:bg-indigo-700 transition">Kalkulasi Kasus C</button>
+                <div class="text-sm font-mono text-slate-700">
+                    {% if res3 %}
+                    <p class="text-xs text-slate-400">Hasil Solusi:</p>
+                    <p class="font-bold text-indigo-600">A_est = {{ "%.3f"|format(res3.A_est) }} E</p>
+                    <p class="text-xs text-amber-600 font-semibold">Peakedness z = {{ "%.4f"|format(res3.z) }} (Smooth)</p>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

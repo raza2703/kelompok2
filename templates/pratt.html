@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-5xl">
+    <h2 class="text-2xl font-bold text-slate-900 mb-6">Kasus 3: Optimasi Jaringan Alternatif Alternatif (Metode Pratt)</h2>
+    
+    <div class="grid grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 col-span-1">
+            <form method="POST">
+                <h3 class="font-semibold text-slate-700 mb-4 border-b pb-2">Kriteria Biaya & Trafik</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500">Trafik Ditawarkan A_AB</label>
+                        <input type="number" name="A_AB" value="{{ inputs.A_AB }}" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500">Biaya Rute Langsung C1</label>
+                        <input type="number" name="C1" value="{{ inputs.C1 }}" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500">Biaya Akses Transit C2</label>
+                        <input type="number" name="C2" value="{{ inputs.C2 }}" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500">Biaya Keluar Transit C3</label>
+                        <input type="number" name="C3" value="{{ inputs.C3 }}" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500">Target Blocking Alt-Route (%)</label>
+                        <input type="number" step="0.1" name="B_alt" value="{{ inputs.B_alt }}" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                    </div>
+                </div>
+                <button type="submit" class="w-full mt-6 bg-indigo-600 text-white font-medium py-2.5 rounded-lg text-sm hover:bg-indigo-700 transition">Optimasi Jaringan</button>
+            </form>
+        </div>
+
+        <div class="col-span-2">
+            {% if result %}
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+                <h3 class="font-bold text-lg text-slate-800">Alokasi Dimensi Optimal Pratt</h3>
+                <div class="p-3 bg-slate-50 rounded-xl text-xs font-mono text-slate-600">
+                    Nilai Keekonomian Batas (Cost Ratio threshold): <b>{{ "%.4f"|format(result.cost_ratio) }}</b>
+                </div>
+                <table class="w-full text-sm border-collapse text-left">
+                    <thead>
+                        <tr class="bg-slate-100 font-semibold text-slate-700">
+                            <th class="p-3 rounded-l-lg">Berkas / Link</th>
+                            <th class="p-3">Jumlah Saluran (N)</th>
+                            <th class="p-3 rounded-r-lg">Blocking Prob.</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y text-slate-600">
+                        <tr>
+                            <td class="p-3 font-medium">N1 (Rute Langsung High-Usage)</td>
+                            <td class="p-3 font-mono text-indigo-600 font-bold text-base">{{ result.N1 }} Saluran</td>
+                            <td class="p-3 font-mono">{{ "%.2f"|format(result.B1 * 100) }}%</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">N2 (Berkas Akses Transit A-T)</td>
+                            <td class="p-3 font-mono text-emerald-600 font-bold text-base">{{ result.N2 }} Saluran</td>
+                            <td class="p-3 font-mono">{{ "%.2f"|format(result.B2 * 100) }}%</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">N3 (Berkas Keluar Transit T-B)</td>
+                            <td class="p-3 font-mono text-emerald-600 font-bold text-base">{{ result.N3 }} Saluran</td>
+                            <td class="p-3 font-mono">{{ "%.2f"|format(result.B3 * 100) }}%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl text-xs text-amber-800">
+                    Trafik sisa limpahan (overflow) yang ditolak oleh rute langsung N1 dan dialihkan sepenuhnya menuju simpul transit T adalah sebesar <b>{{ "%.3f"|format(result.R1) }} Erlang</b>.
+                </div>
+            </div>
+            {% else %}
+            <div class="h-full bg-slate-100 rounded-2xl flex items-center justify-center text-slate-400 text-sm italic">
+                Silakan tekan tombol optimasi untuk memproses dimensi rute.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

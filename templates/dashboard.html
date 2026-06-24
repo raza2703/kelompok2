@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-4xl">
+    <h2 class="text-3xl font-bold text-slate-900 mb-2">Dashboard Simulasi Rekayasa Trafik</h2>
+    <p class="text-slate-600 mb-8">Aplikasi ini dirancang khusus untuk memvalidasi, mensimulasikan, dan menyelesaikan permasalahan matematis pada modul Tugas Kelompok Proyek 2.</p>
+    
+    <div class="grid grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-semibold text-lg text-indigo-600 mb-2">1. Analisis Trafik Luap</h3>
+            <p class="text-sm text-slate-600">Menghitung akumulasi komponen limpahan dari rute langsung bermetrik Erlang B menuju berkas rute alternatif transit [A,T].</p>
+            <a href="/overflow" class="inline-block mt-4 text-sm font-medium text-indigo-500 hover:underline">Buka Simulator &rarr;</a>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-semibold text-lg text-indigo-600 mb-2">2. Engine Konversi Y ke A</h3>
+            <p class="text-sm text-slate-600">Melakukan kalkulasi balik nilai trafik ditawarkan (A) dari hasil pengukuran statistik trafik termuat (Y) lintas berbagai tipe berkas.</p>
+            <a href="/konversi" class="inline-block mt-4 text-sm font-medium text-indigo-500 hover:underline">Buka Simulator &rarr;</a>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-semibold text-lg text-indigo-600 mb-2">3. Optimasi Metode Pratt</h3>
+            <p class="text-sm text-slate-600">Menyeimbangkan kapasitas rute langsung berbiaya tinggi dengan rute transit alternatif berdasarkan batas nilai keekonomian marjinal.</p>
+            <a href="/pratt" class="inline-block mt-4 text-sm font-medium text-indigo-500 hover:underline">Buka Simulator &rarr;</a>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h3 class="font-semibold text-lg text-indigo-600 mb-2">4. Iterasi Prinsip Moe</h3>
+            <p class="text-sm text-slate-600">Algoritma sekuensial cerdas untuk ekspansi kapasitas link demi memenuhi target limit e2e blocking nasional secara hemat biaya.</p>
+            <a href="/moe" class="inline-block mt-4 text-sm font-medium text-indigo-500 hover:underline">Buka Simulator &rarr;</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
